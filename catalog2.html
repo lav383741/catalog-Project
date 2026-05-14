@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Modern Enquiry Form</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:
+      linear-gradient(135deg,#0f172a,#111827,#1e293b);
+      padding:20px;
+    }
+
+    .container{
+      width:100%;
+      max-width:550px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(14px);
+      border-radius:24px;
+      padding:35px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.3);
+      color:white;
+    }
+
+    .container h1{
+      font-size:36px;
+      margin-bottom:10px;
+    }
+
+    .container p{
+      color:#cbd5e1;
+      margin-bottom:30px;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box label{
+      display:block;
+      margin-bottom:8px;
+      font-size:14px;
+      color:#dbeafe;
+    }
+
+    .input-box input,
+    .input-box textarea{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:14px;
+      background:rgba(255,255,255,0.12);
+      color:white;
+      font-size:15px;
+    }
+
+    .input-box textarea{
+      resize:none;
+      height:130px;
+    }
+
+    .input-box input::placeholder,
+    .input-box textarea::placeholder{
+      color:#cbd5e1;
+    }
+
+    .btn{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-radius:14px;
+      background:
+      linear-gradient(135deg,#3b82f6,#8b5cf6);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      opacity:0.9;
+    }
+
+    .success{
+      margin-top:20px;
+      text-align:center;
+      color:#4ade80;
+      display:none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Contact Us</h1>
+
+    <p>Send your enquiry directly via email</p>
+
+    <div class="input-box">
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Enter your name">
+    </div>
+
+    <div class="input-box">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-box">
+      <label>Subject</label>
+      <input type="text" id="subject" placeholder="Enter subject">
+    </div>
+
+    <div class="input-box">
+      <label>Message</label>
+      <textarea id="message"
+      placeholder="Write your enquiry"></textarea>
+    </div>
+
+    <button class="btn" onclick="sendEmail()">
+      Send Enquiry
+    </button>
+
+    <div class="success" id="successMsg">
+      Enquiry Sent Successfully
+    </div>
+
+  </div>
+
+  <script>
+
+    function sendEmail(){
+
+      let name =
+      document.getElementById("name").value;
+
+      let email =
+      document.getElementById("email").value;
+
+      let subject =
+      document.getElementById("subject").value;
+
+      let message =
+      document.getElementById("message").value;
+
+      if(!name || !email || !subject || !message){
+
+        alert("Please fill all fields");
+
+        return;
+      }
+
+      let body =
+      `Name: ${name}%0D%0A
+      Email: ${email}%0D%0A
+      Message: ${message}`;
+
+      let mail =
+      `mailto:your@email.com?subject=${subject}&body=${body}`;
+
+      window.location.href = mail;
+
+      document.getElementById("successMsg")
+      .style.display = "block";
+
+    }
+
+  </script>
+
+</body>
+</html>
